@@ -1,0 +1,50 @@
+// _ismail-resume.scss
+// Print-focused partial for Ismail's resume
+
+// This partial contains styles that should be included for print
+// and will also be compiled into the main stylesheet when you
+// build the SCSS. It intentionally focuses on a clean, single-
+// column, professional layout for printed CVs.
+
+@media print {
+  // Normalize print colors
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+  /* Overall page */
+  .cv-hero-modern { background: #fff !important; border-bottom: 2px solid $deep-teal !important; padding: 18px 0 !important; }
+
+  /* Make layout single column */
+  .cv-content-modern .cv-wrapper { display: block !important; }
+
+  /* Header: name, title and contact */
+  .cv-hero-modern .hero-content { display: flex !important; flex-direction: column !important; gap: 6px !important; }
+  .cv-hero-modern .hero-text-block { order: 1 !important; }
+
+  .hero-title { font-size: 22px !important; color: $deep-teal !important; margin-bottom: 4px !important; }
+  .hero-subtitle { font-size: 12px !important; color: $forest-green !important; font-weight: 700 !important; margin-bottom: 6px !important; }
+
+  .hero-contact-info { display: flex !important; gap: 12px !important; flex-wrap: wrap !important; }
+  .hero-contact-info .info-item span { color: $dark-text !important; font-weight: 600 !important; }
+
+  /* Hide interactive elements */
+  header, nav, .hero-actions, .btn-print, footer, .social-badges { display: none !important; }
+
+  /* Sidebar: hide decorative blocks but keep content */
+  .cv-sidebar-column .sidebar-section { display: none !important; }
+  .cv-sidebar-column .profile-section { display: none !important; }
+
+  /* Sections: compact and readable */
+  .cv-section { margin-bottom: 16px !important; page-break-inside: avoid !important; }
+  .cv-section .section-header h2 { font-size: 14px !important; color: $deep-teal !important; text-transform: uppercase !important; }
+  .cv-section .summary-text p, .timeline-item .timeline-content .job-description { font-size: 11px !important; line-height: 1.45 !important; color: $dark-text !important; }
+
+  /* Timeline: remove graphical marker and present simple list */
+  .timeline::before, .timeline-item .timeline-marker { display: none !important; }
+  .timeline-item { padding-left: 0 !important; }
+
+  /* Education grid collapses to two columns on wide paper */
+  .education-grid { grid-template-columns: 1fr 1fr !important; gap: 12px !important; }
+
+  /* Page settings */
+  @page { margin: 0.5in; }
+}

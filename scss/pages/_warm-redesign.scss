@@ -1,0 +1,319 @@
+// ============================================================
+// WARM EDITORIAL REDESIGN — overrides & additions layered on
+// top of the existing component partials. Variables (colors,
+// fonts) come from utilities/_variables.scss.
+// ============================================================
+
+// ---- Motion: respect reduced-motion preference ----
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
+}
+
+html { scroll-behavior: smooth; }
+
+// ---- Scroll-reveal (fade + rise) ----
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.7s cubic-bezier(.22,.68,0,1), transform 0.7s cubic-bezier(.22,.68,0,1);
+}
+.reveal.in-view { opacity: 1; transform: translateY(0); }
+.reveal-stagger > * {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.reveal-stagger.in-view > * { opacity: 1; transform: translateY(0); }
+.reveal-stagger.in-view > *:nth-child(1) { transition-delay: 0.05s; }
+.reveal-stagger.in-view > *:nth-child(2) { transition-delay: 0.15s; }
+.reveal-stagger.in-view > *:nth-child(3) { transition-delay: 0.25s; }
+.reveal-stagger.in-view > *:nth-child(4) { transition-delay: 0.35s; }
+.reveal-stagger.in-view > *:nth-child(5) { transition-delay: 0.45s; }
+.reveal-stagger.in-view > *:nth-child(6) { transition-delay: 0.55s; }
+.reveal-stagger.in-view > *:nth-child(7) { transition-delay: 0.65s; }
+.reveal-stagger.in-view > *:nth-child(8) { transition-delay: 0.75s; }
+
+@keyframes soft-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba($teal-bright, 0.55); }
+  50% { box-shadow: 0 0 0 7px rgba($teal-bright, 0); }
+}
+
+// ---- Header: dark band so the cream-ink logo reads correctly ----
+header {
+  background: $deep-teal;
+  position: relative;
+  z-index: 5;
+}
+header .logo { width: 220px; height: auto; max-width: 60vw; }
+footer .footer-logo { width: 260px; height: auto; margin: 0 0 20px 0 !important; }
+
+// ---- Nav (light text on the now-dark header) ----
+header nav a {
+  position: relative;
+  padding-bottom: 4px;
+  color: rgba($white, 0.82);
+
+  &::after {
+    content: "";
+    position: absolute; left: 0; bottom: 0;
+    width: 0; height: 2px;
+    background: $teal-bright;
+    transition: width 0.3s ease;
+  }
+  &:hover { color: $white; }
+  &:hover::after { width: 100%; }
+}
+
+// ---- Status / availability badge (hero) ----
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  background: rgba($teal-bright, 0.14);
+  color: $teal-bright;
+  padding: 8px 16px;
+  border-radius: 50px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 22px;
+
+  .pulse-dot {
+    width: 8px; height: 8px;
+    background: $teal-bright;
+    border-radius: 50%;
+    animation: soft-pulse 2.2s infinite;
+  }
+}
+
+// ---- Hero (dark, on brand) ----
+.hero {
+  background: $deep-teal;
+  color: rgba($white, 0.92);
+  border-radius: 0 0 36px 36px;
+  overflow: hidden;
+
+  h1 { color: $white; }
+  .hero-accent { color: $teal-bright; font-style: italic; font-family: $font-heading; }
+  p { color: rgba($white, 0.72); }
+
+  .hero-image img {
+    border: 5px solid rgba($white, 0.12);
+    box-shadow: 0 30px 60px rgba(0,0,0,0.35);
+  }
+}
+
+.hero-stats {
+  display: flex;
+  gap: 36px;
+  margin-top: 30px;
+  flex-wrap: wrap;
+
+  .hero-stat {
+    strong {
+      display: block;
+      font-family: $font-heading;
+      font-size: 2rem;
+      color: $white;
+      line-height: 1;
+    }
+    span {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: rgba($white, 0.55);
+    }
+  }
+}
+
+// ---- Flag / origin chips ----
+.flag-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 22px;
+}
+.flag-chip {
+  background: $white;
+  border: 1px solid rgba($deep-teal, 0.1);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  border-radius: 50px;
+  padding: 7px 14px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: $deep-teal;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+
+  @include l-desktop {
+    padding: 9px 18px;
+    font-size: 0.85rem;
+    gap: 8px;
+  }
+
+  &:hover { transform: translateY(-3px); box-shadow: 0 8px 18px rgba(0,0,0,0.08); }
+}
+
+// ---- Portfolio: browser-mockup cards ----
+.portfolio-section {
+  .portfolio-card {
+    background: $white;
+    border-radius: $border-radius + 4px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.06);
+    flex: 0 0 360px;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.35s cubic-bezier(.22,.68,0,1), box-shadow 0.35s ease;
+    background-image: none !important; // clear legacy inline bg-image
+
+    &:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 24px 50px rgba(0,0,0,0.12);
+    }
+
+    .portfolio-shot {
+      width: 100%;
+      aspect-ratio: 4 / 2.9;
+      object-fit: cover;
+      object-position: top;
+      display: block;
+      border-bottom: 1px solid rgba($deep-teal, 0.06);
+      transition: transform 0.6s ease;
+    }
+    &:hover .portfolio-shot { transform: scale(1.035); }
+
+    .portfolio-overlay {
+      position: static;
+      background: none;
+      color: $dark-text;
+      padding: 22px 24px 26px;
+      opacity: 1;
+      transform: none;
+
+      h3 { font-size: 1.25rem; margin-bottom: 8px; color: $deep-teal; }
+      p { font-size: 0.92rem; color: rgba($dark-text, 0.75); margin-bottom: 14px; }
+    }
+
+    .portfolio-link {
+      font-weight: 700;
+      color: $forest-green;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+
+      &::after { content: "→"; transition: transform 0.25s ease; }
+      &:hover::after { transform: translateX(4px); }
+    }
+  }
+}
+
+// ---- Buttons: small lift on hover (layered on top of existing .btn) ----
+.btn { transition: all 0.3s ease, transform 0.25s ease; }
+.btn:hover { transform: translateY(-2px); }
+
+// ---- Download PDF button (resume hero) ----
+.btn-print {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: $teal-bright;
+  color: $deep-teal;
+  padding: 14px 30px;
+  border-radius: 50px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-size: 0.85rem;
+  border: 2px solid $teal-bright;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.3s ease, transform 0.25s ease;
+
+  &:hover {
+    background: transparent;
+    color: $teal-bright;
+    transform: translateY(-2px);
+  }
+}
+
+// ---- About image: soften the hard color-shift, add a gentle tilt on hover ----
+.about-image-wrapper img { transition: filter 0.5s ease, transform 0.5s ease; }
+.about-image-wrapper:hover img { transform: scale(1.02); }
+
+// ---- Portfolio: slider shell (this layout was never styled in the original partials) ----
+.portfolio-section {
+  padding: 100px 0;
+  position: relative;
+
+  .services-header { margin-bottom: 20px; max-width: 700px; }
+
+  .portfolio-controls {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-bottom: 24px;
+
+    button {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid rgba($deep-teal, 0.15);
+      background: $white;
+      color: $deep-teal;
+      font-size: 1.4rem;
+      line-height: 1;
+      cursor: pointer;
+      transition: background 0.25s ease, color 0.25s ease, transform 0.25s ease;
+
+      &:hover { background: $forest-green; color: $white; transform: translateY(-2px); }
+    }
+  }
+
+  .portfolio-slider {
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    scrollbar-width: thin;
+    padding-bottom: 12px;
+    -webkit-overflow-scrolling: touch;
+
+    &::-webkit-scrollbar { height: 6px; }
+    &::-webkit-scrollbar-thumb { background: rgba($deep-teal, 0.18); border-radius: 10px; }
+  }
+
+  .portfolio-track {
+    display: flex;
+    gap: 28px;
+    width: max-content;
+  }
+}
+
+// Footer credit line, centered between copyright and social icons
+footer .footer-bottom {
+  .footer-credit {
+    font-size: 0.85rem;
+    color: rgba($white, 0.5);
+    text-align: center;
+
+    .heart {
+      color: $teal-bright;
+    }
+
+    a {
+      color: rgba($white, 0.75);
+      font-weight: 600;
+      transition: color 0.2s ease;
+
+      &:hover {
+        color: $teal-bright;
+      }
+    }
+  }
+}

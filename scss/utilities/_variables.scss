@@ -1,10 +1,11 @@
-// === COLORS ===
+// === COLORS — "Warm Editorial" palette (ties to IRSOFT's teal) ===
 // The Palette
-$forest-green:      #1b6e0e; // Accent & Buttons
-$deep-teal:         #114d57; // Headings
-$misty-blue:        #c5d7da; // Body Background
+$forest-green:      #0f6b63; // Accent & Buttons (deep teal, readable on cream/white)
+$teal-bright:       #5fd6c6; // Bright teal for dark backgrounds (badges, pulse dots)
+$deep-teal:         #13201d; // Headings / dark sections (header, hero, footer)
+$misty-blue:        #faf7f2; // Body Background (warm cream)
 $white:             #ffffff;
-$dark-text:         #0f2d33; // Very dark teal for readability
+$dark-text:         #2a2f2c; // Warm dark grey for readable body copy
 
 // Functional Assignment
 $color-primary:     $forest-green;
@@ -16,7 +17,7 @@ $color-card-bg:     $white;
 
 // === TYPOGRAPHY ===
 $font-heading:      'Playfair Display', serif;
-$font-body:         'Lato', sans-serif;
+$font-body:         'Inter', sans-serif;
 
 // === SPACING & SIZES ===
 $container-width:   1600px; // WIDER, CINEMATIC FEEL

@@ -1,0 +1,130 @@
+/* Professional print stylesheet for my-resume.html
+   Optimized for PDF export (A4/Letter) — stacks sidebar above main content,
+   preserves typography, removes UI chrome, and ensures clean page breaks.
+*/
+
+@page { size: A4 portrait; margin: 9mm 10mm; }
+
+html, body {
+  background: #ffffff !important;
+  color: #2a2f2c !important;
+  -webkit-print-color-adjust: exact !important;
+  print-color-adjust: exact !important;
+  font-family: "Inter", sans-serif !important;
+  font-size: 9.5pt !important;
+  line-height: 1.25 !important;
+}
+
+/* Hide interactive UI not needed in PDF */
+header, nav, footer, .btn, .btn-print, .portfolio-controls { display: none !important; }
+
+/* Hero decorative blobs and glass-morphism are dark-background effects; drop them for print */
+.cv-hero-modern::before, .cv-hero-modern::after { display: none !important; }
+.cv-hero-modern .status-badge { background: rgba(15,107,99,0.12) !important; color: #0f6b63 !important; }
+
+/* Contact line icons/text were styled for a dark hero background; recolor for print's white one */
+.hero-contact-info .info-item,
+.hero-contact-info .info-item span,
+.hero-contact-info .info-item i { color: #2a2f2c !important; }
+
+/* Quick-stats: lay the three cards out in one compact row instead of stacked */
+.hero-actions { gap: 8px !important; }
+.quick-stats { background: none !important; flex-direction: row !important; gap: 8px !important; }
+.quick-stats .stat {
+  background: #f3efe6 !important;
+  border-left: 3px solid #0f6b63 !important;
+  backdrop-filter: none !important;
+  padding: 6px 10px !important;
+  flex: 1 !important;
+}
+.quick-stats .stat strong { color: #13201d !important; font-size: 13pt !important; margin-bottom: 0 !important; }
+.quick-stats .stat small { color: #6b6f6a !important; font-size: 7.3pt !important; }
+
+.cv-content-modern { padding: 8px 0 !important; min-height: 0 !important; }
+
+/* Two-column compact layout for A4 portrait: main content ~58%, sidebar ~42% */
+.cv-wrapper {
+  display: grid !important;
+  grid-template-columns: 61% 39% !important;
+  gap: 16px !important;
+  align-items: start;
+}
+
+.cv-layout { width: 100% !important; }
+.cv-sidebar-column { width: 100% !important; }
+
+/* Condensed hero for print */
+.cv-hero-modern { padding: 6px 0 !important; background: none !important; box-shadow: none !important; }
+.cv-hero-modern .hero-content { grid-template-columns: 1fr !important; gap: 4px !important; }
+.status-badge { padding: 3px 10px !important; font-size: 7.3pt !important; margin-bottom: 2px !important; }
+.hero-title { font-size: 16pt !important; color: #13201d !important; margin: 2px 0 !important; }
+.hero-subtitle { font-size: 9.5pt !important; color: #0f6b63 !important; margin: 0 0 4px 0 !important; font-weight: 700 !important; }
+.hero-description { display: none !important; }
+.hero-contact-info { display: flex !important; gap: 10px !important; flex-wrap: wrap !important; }
+.hero-contact-info .info-item { font-size: 8.3pt !important; gap: 5px !important; }
+
+/* Reduce paddings and whitespace */
+.cv-section { margin: 5px 0 !important; padding: 0 !important; }
+.section-header { margin-bottom: 4px !important; }
+.section-header h2 { font-size: 11.5pt !important; margin: 0 !important; color: #13201d !important; }
+.header-line { display: none !important; }
+
+.summary-text p, .timeline-content .job-description, .education-grid .edu-card { font-size: 9.3pt !important; color: #2a2f2c !important; margin: 0 0 4px 0 !important; }
+
+/* Timeline: simplified for print and compact */
+.timeline { padding-left: 0 !important; }
+.timeline::before { display: none !important; }
+.timeline-item { margin-bottom: 5px !important; padding-left: 0 !important; padding-bottom: 6px !important; }
+.timeline-marker { display: none !important; }
+.timeline-content h3 { margin-left: 0 !important; font-size: 11pt !important; margin-bottom: 1px !important; }
+.timeline-content .company-name { margin-bottom: 3px !important; }
+.timeline-content .achievements { margin: 0 !important; }
+.timeline-content .achievements li { margin-bottom: 1px !important; font-size: 9.3pt !important; }
+.year-badge { display: inline-block !important; margin-right: 6px !important; background: #13201d !important; color: #fff !important; padding: 2px 6px !important; border-radius: 3px !important; font-size: 8pt !important; }
+
+/* Sidebar: compact blocks, ensure all sections are visible */
+.sidebar-section { background: transparent !important; box-shadow: none !important; border: none !important; padding: 6px 0 !important; margin-bottom: 6px !important; }
+.sidebar-title { font-size: 11.5pt !important; color: #13201d !important; margin-bottom: 6px !important; font-weight: 700 !important; }
+.skill-tag { display: inline-block !important; margin: 2px 4px 2px 0 !important; padding: 3px 6px !important; border: 1px solid rgba(17,77,87,0.12) !important; background: transparent !important; color: #13201d !important; font-size: 8.3pt !important; white-space: nowrap !important; }
+
+/* Technical Stack and Ongoing Learning compact lists */
+.tech-list, .learning-list { list-style: none !important; padding: 0 !important; margin: 0 !important; column-count: 1; }
+.tech-list li, .learning-list li { font-size: 10pt !important; margin-bottom: 4px !important; }
+
+/* Compact formatting for ongoing learning, leadership and cert lists */
+.leadership-list, .cert-list {
+  list-style: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+.leadership-list li, .cert-list li {
+  font-size: 10pt !important;
+  margin-bottom: 4px !important;
+  padding-left: 0 !important;
+}
+
+/* Make skills grid flow compactly in the sidebar */
+.skills-grid {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 6px !important;
+}
+
+/* Education cards stack more compactly */
+.education-grid { display: flex !important; gap: 10px !important; }
+.edu-card { flex: 1 !important; padding: 5px 8px !important; border-left: 3px solid #13201d !important; margin-bottom: 0 !important; background: #f3efe6 !important; }
+
+/* Languages & proficiency bars */
+.proficiency-bar { height: 8px !important; background: #f0faf8 !important; border-radius: 4px !important; }
+.proficiency-fill { background: #0f6b63 !important; }
+
+/* Images and profile */
+.profile-photo { width: 100px !important; height: 100px !important; border-radius: 6px !important; border: 1px solid #13201d !important; box-shadow: none !important; }
+
+/* Ensure print contact footer shows despite inline style */
+.print-contact-footer { display: block !important; font-size: 10.5pt !important; margin-top: 12px !important; }
+
+/* Keep important blocks together */
+.profile-section, .timeline-item, .edu-card { page-break-inside: avoid !important; }
+
+

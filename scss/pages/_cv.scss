@@ -259,11 +259,3 @@
   }
 }
 
-// PRINT FIX
-@media print {
-  header, .hero-actions, footer { display: none !important; }
-  .cv-hero-pattern { padding: 40px 0 !important; background: $deep-teal !important; -webkit-print-color-adjust: exact; }
-  .cv-content-wrapper { margin-top: 0 !important; }
-  .cv-card { box-shadow: none; border: 1px solid #ccc; page-break-inside: avoid; }
-  body { background-color: white; }
-}
